@@ -1,12 +1,12 @@
 package com.petmin.learn.controller;
 
-import com.petmin.learn.dto.PreguntaFormDto;
-import com.petmin.learn.entity.NivelDificultad;
-import com.petmin.learn.entity.OpcionPregunta;
-import com.petmin.learn.exception.PreguntaInvalidaException;
-import com.petmin.learn.exception.ReglaNegocioException;
-import com.petmin.learn.service.PreguntaService;
-import com.petmin.learn.service.TemaService;
+import com.petmin.learn.model.dto.PreguntaFormDto;
+import com.petmin.learn.model.entity.NivelDificultad;
+import com.petmin.learn.model.entity.OpcionPregunta;
+import com.petmin.learn.model.exception.PreguntaInvalidaException;
+import com.petmin.learn.model.exception.ReglaNegocioException;
+import com.petmin.learn.model.service.PreguntaService;
+import com.petmin.learn.model.service.TemaService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,9 +26,9 @@ public class PreguntaController {
     private final PreguntaService preguntaService;
     private final TemaService temaService;
     @org.springframework.beans.factory.annotation.Autowired
-    private com.petmin.learn.market.SubtemaRepository subtemas;
+    private com.petmin.learn.model.market.SubtemaRepository subtemas;
     @ModelAttribute("subtemas")
-    public java.util.List<com.petmin.learn.market.Subtema> subtemas() { return subtemas.findAllByOrderByNombreAsc(); }
+    public java.util.List<com.petmin.learn.model.market.Subtema> subtemas() { return subtemas.findAllByOrderByNombreAsc(); }
 
     public PreguntaController(PreguntaService preguntaService, TemaService temaService) {
         this.preguntaService = preguntaService;

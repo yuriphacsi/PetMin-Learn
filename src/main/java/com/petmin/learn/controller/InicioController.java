@@ -1,9 +1,9 @@
 package com.petmin.learn.controller;
 
-import com.petmin.learn.entity.NivelDificultad;
-import com.petmin.learn.repository.PreguntaRepository;
-import com.petmin.learn.service.PreguntaService;
-import com.petmin.learn.service.TemaService;
+import com.petmin.learn.model.entity.NivelDificultad;
+import com.petmin.learn.model.repository.PreguntaRepository;
+import com.petmin.learn.model.service.PreguntaService;
+import com.petmin.learn.model.service.TemaService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,13 +1,13 @@
 package com.petmin.learn.controller;
 
-import com.petmin.learn.dto.AsignacionRefuerzoFormDto;
-import com.petmin.learn.entity.ModoSeleccionPreguntas;
-import com.petmin.learn.entity.NivelDificultad;
-import com.petmin.learn.exception.ReglaNegocioException;
-import com.petmin.learn.service.AsignacionRefuerzoService;
-import com.petmin.learn.service.AulaService;
-import com.petmin.learn.service.EstudianteService;
-import com.petmin.learn.service.TemaService;
+import com.petmin.learn.model.dto.AsignacionRefuerzoFormDto;
+import com.petmin.learn.model.entity.ModoSeleccionPreguntas;
+import com.petmin.learn.model.entity.NivelDificultad;
+import com.petmin.learn.model.exception.ReglaNegocioException;
+import com.petmin.learn.model.service.AsignacionRefuerzoService;
+import com.petmin.learn.model.service.AulaService;
+import com.petmin.learn.model.service.EstudianteService;
+import com.petmin.learn.model.service.TemaService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.stereotype.Controller;
@@ -87,7 +87,7 @@ public class AsignacionRefuerzoController {
         return "asignaciones/detalle";
     }
 
-    private void prepararFormulario(Model modelo, java.util.List<com.petmin.learn.dto.PreguntaSeleccionDto> preguntas,
+    private void prepararFormulario(Model modelo, java.util.List<com.petmin.learn.model.dto.PreguntaSeleccionDto> preguntas,
                                     Long aulaId) {
         modelo.addAttribute("aulas", aulaService.listarAulas());
         modelo.addAttribute("estudiantes", estudianteService.listarEstudiantes(null, null));

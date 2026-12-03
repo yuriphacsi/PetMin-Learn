@@ -1,8 +1,8 @@
 package com.petmin.learn.controller;
 
-import com.petmin.learn.dto.DocenteFormDto;
-import com.petmin.learn.exception.ReglaNegocioException;
-import com.petmin.learn.service.DocenteService;
+import com.petmin.learn.model.dto.DocenteFormDto;
+import com.petmin.learn.model.exception.ReglaNegocioException;
+import com.petmin.learn.model.service.DocenteService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

@@ -1,9 +1,9 @@
 package com.petmin.learn.controller;
 
-import com.petmin.learn.dto.AulaFormDto;
-import com.petmin.learn.exception.ReglaNegocioException;
-import com.petmin.learn.service.AulaService;
-import com.petmin.learn.service.DocenteService;
+import com.petmin.learn.model.dto.AulaFormDto;
+import com.petmin.learn.model.exception.ReglaNegocioException;
+import com.petmin.learn.model.service.AulaService;
+import com.petmin.learn.model.service.DocenteService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -83,7 +83,7 @@ public class AulaController {
     public String mostrarDetalle(@PathVariable Long id, Model modelo) {
         modelo.addAttribute("aula", aulaService.listarAulas().stream()
                 .filter(aula -> aula.id().equals(id)).findFirst()
-                .orElseThrow(() -> new com.petmin.learn.exception.RecursoNoEncontradoException("No encontramos el aula solicitada.")));
+                .orElseThrow(() -> new com.petmin.learn.model.exception.RecursoNoEncontradoException("No encontramos el aula solicitada.")));
         modelo.addAttribute("estudiantes", aulaService.listarEstudiantesPorAula(id));
         return "aulas/detalle";
     }

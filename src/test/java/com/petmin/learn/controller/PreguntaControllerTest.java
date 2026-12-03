@@ -6,10 +6,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
-import com.petmin.learn.service.PreguntaService;
-import com.petmin.learn.service.TemaService;
-import com.petmin.learn.store.AdminSecurityConfig;
-import com.petmin.learn.store.StoreSecurityConfig;
+import com.petmin.learn.model.service.PreguntaService;
+import com.petmin.learn.model.service.TemaService;
+import com.petmin.learn.config.security.AdminSecurityConfig;
+import com.petmin.learn.config.security.StoreSecurityConfig;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +27,7 @@ class PreguntaControllerTest {
     @Autowired private MockMvc mockMvc;
     @MockitoBean private PreguntaService preguntaService;
     @MockitoBean private TemaService temaService;
-    @MockitoBean private com.petmin.learn.market.SubtemaRepository subtemas;
+    @MockitoBean private com.petmin.learn.model.market.SubtemaRepository subtemas;
 
     @Test
     void mostrarListadoDevuelveVistaDelBanco() throws Exception {
